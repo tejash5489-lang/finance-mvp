@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Log in · Finance MVP</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="auth-page">
+  <div class="auth-card">
+    <h1>Finance MVP</h1>
+    <p class="hint">Enter your local PIN.</p>
+    <% if (error) { %><div class="error"><%= error %></div><% } %>
+    <form class="stack" method="post" action="/login">
+      <div class="field"><label>PIN</label><input type="password" name="pin" required autofocus></div>
+      <button type="submit">Log in</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>

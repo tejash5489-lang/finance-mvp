@@ -1,0 +1,75 @@
+<%- include('partials/top', { title: 'Recurring', active: 'recurring' }) %>
+<h1>Recurring</h1>
+<% if (error) { %><div class="error"><%= error %></div><% } %>
+
+<div class="card">
+  <h2>Add recurring transaction</h2>
+  <% if (accounts.length === 0) { %>
+    <div class="empty">Add an <a href="/accounts">account</a> first.</div>
+  <% } else { %>
+  <form class="stack" method="post" action="/recurring">
+    <div class="row">
+      <div class="field"><label>Type</label>
+        <select name="type" required>
+          <option value="expense">Expense</option>
+          <option value="income">Income</option>
+        </select>
+      </div>
+      <div class="field"><label>Amount (₹)</label><input type="number" step="0.01" min="0.01" name="amount" required></div>
+      <div class="field"><label>Frequency</label>
+        <select name="frequency" required>
+          <option value="monthly">Monthly</option>
+          <option value="weekly">Weekly</option>
+          <option value="biweekly">Biweekly</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field"><label>Account</label>
+        <select name="accountId" required>
+          <% accounts.forEach(function(a) { %><option value="<%= a.id %>"><%= a.name %></option><% }) %>
+        </select>
+      </div>
+      <div class="field"><label>Category</label>
+        <select name="categoryId" required>
+          <% categories.forEach(function(c) { %><option value="<%= c.id %>"><%= c.name %> (<%= c.kind %>)</option><% }) %>
+        </select>
+      </div>
+      <div class="field"><label>Start date</label><input type="date" name="startDate" value="<%= new Date().toISOString().slice(0,10) %>" required></div>
+    </div>
+    <div class="field"><label>Note</label><input type="text" name="note" placeholder="e.g. Rent"></div>
+    <button type="submit">Add</button>
+  </form>
+  <% } %>
+</div>
+
+<div class="card">
+  <h2>Rules</h2>
+  <% if (rows.length === 0) { %>
+    <div class="empty">No recurring rules yet.</div>
+  <% } else { %>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Account</th><th>Category</th><th>Type</th><th class="amount">Amount</th><th>Frequency</th><th>Last generated</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    <% rows.forEach(function(r) { %>
+      <tr>
+        <td><%= r.accountName %></td>
+        <td><%= r.categoryName %></td>
+        <td><span class="pill pill-<%= r.type %>"><%= r.type %></span></td>
+        <td class="amount mono">₹<%= r.amount.toLocaleString('en-IN') %></td>
+        <td><%= r.frequency %></td>
+        <td class="mono"><%= r.lastGeneratedDate || ('starts ' + r.startDate) %></td>
+        <td><span class="pill <%= r.active ? 'pill-active' : 'pill-paused' %>"><%= r.active ? 'active' : 'paused' %></span></td>
+        <td style="white-space:nowrap;">
+          <form method="post" action="/recurring/<%= r.id %>/toggle" style="display:inline;"><button class="ghost small" type="submit"><%= r.active ? 'Pause' : 'Resume' %></button></form>
+          <form method="post" action="/recurring/<%= r.id %>/delete" onsubmit="return confirm('Delete this rule?');" style="display:inline;"><button class="ghost small" type="submit">Delete</button></form>
+        </td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+  </div>
+  <% } %>
+</div>
+<%- include('partials/bottom') %>

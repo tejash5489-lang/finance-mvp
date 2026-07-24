@@ -1,0 +1,11 @@
+<nav>
+  <span class="brand">Finance MVP</span>
+  <a href="/" class="<%= active === 'dashboard' ? 'active' : '' %>">Dashboard</a>
+  <a href="/transactions" class="<%= active === 'transactions' ? 'active' : '' %>">Transactions</a>
+  <a href="/recurring" class="<%= active === 'recurring' ? 'active' : '' %>">Recurring</a>
+  <a href="/budgets" class="<%= active === 'budgets' ? 'active' : '' %>">Budgets</a>
+  <a href="/accounts" class="<%= active === 'accounts' ? 'active' : '' %>">Accounts</a>
+  <form method="post" action="/logout">
+    <button class="link" type="submit">Log out</button>
+  </form>
+</nav>

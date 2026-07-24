@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Set up · Finance MVP</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="auth-page">
+  <div class="auth-card">
+    <h1>Set up</h1>
+    <p class="hint">Choose a local PIN. It only lives on this machine.</p>
+    <% if (error) { %><div class="error"><%= error %></div><% } %>
+    <form class="stack" method="post" action="/setup">
+      <div class="field"><label>PIN</label><input type="password" name="pin" minlength="4" required autofocus></div>
+      <div class="field"><label>Confirm PIN</label><input type="password" name="confirmPin" minlength="4" required></div>
+      <button type="submit">Set PIN &amp; continue</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>

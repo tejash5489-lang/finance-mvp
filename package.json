@@ -1,0 +1,19 @@
+{
+  "name": "finance-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-only personal finance dashboard. Node.js, no database, JSON files.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.6",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2"
+  }
+}

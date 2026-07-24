@@ -1,0 +1,206 @@
+:root {
+  --bg: #f3f1ec;
+  --panel: #ffffff;
+  --border: #e2ddd0;
+  --text: #201d18;
+  --text-soft: #5b5648;
+  --text-faint: #8a8471;
+  --accent: #1f4a48;
+  --accent-soft: rgba(31, 74, 72, 0.08);
+  --good: #2f7a4a;
+  --good-soft: rgba(47, 122, 74, 0.12);
+  --warn: #a97a2e;
+  --warn-soft: rgba(169, 122, 46, 0.14);
+  --critical: #b23b2c;
+  --critical-soft: rgba(178, 59, 44, 0.12);
+  --track: #e9e4d6;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1814;
+    --panel: #221f19;
+    --border: #3a352a;
+    --text: #ece7db;
+    --text-soft: #b3ab98;
+    --text-faint: #7d7666;
+    --accent: #6fc2ae;
+    --accent-soft: rgba(111, 194, 174, 0.14);
+    --good: #7ec97f;
+    --good-soft: rgba(126, 201, 127, 0.14);
+    --warn: #dba75d;
+    --warn-soft: rgba(219, 167, 93, 0.16);
+    --critical: #e2735d;
+    --critical-soft: rgba(226, 115, 93, 0.16);
+    --track: #332e23;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+.mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+
+a { color: var(--accent); }
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  padding: 0.9rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+  flex-wrap: wrap;
+}
+nav .brand {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-right: 0.4rem;
+}
+nav a {
+  color: var(--text-soft);
+  text-decoration: none;
+  font-size: 0.88rem;
+}
+nav a.active { color: var(--accent); font-weight: 600; }
+nav a:hover { color: var(--accent); }
+nav form { margin-left: auto; }
+nav button.link {
+  background: none; border: none; color: var(--text-faint); font: inherit; cursor: pointer; font-size: 0.85rem;
+}
+nav button.link:hover { color: var(--critical); }
+
+main { max-width: 62rem; margin: 0 auto; padding: 1.8rem 1.5rem 4rem; }
+
+h1 {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-weight: 500;
+  font-size: 1.7rem;
+  margin: 0 0 1.2rem;
+}
+h2 { font-size: 1.05rem; font-weight: 600; margin: 0 0 0.9rem; }
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1.3rem 1.4rem;
+  margin-bottom: 1.2rem;
+}
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+@media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th, td { text-align: left; padding: 0.55rem 0.5rem; border-bottom: 1px solid var(--border); }
+th { color: var(--text-faint); font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 600; }
+tr:last-child td { border-bottom: none; }
+td.amount, th.amount { text-align: right; }
+.table-wrap { overflow-x: auto; }
+
+.pill {
+  display: inline-block;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  padding: 0.15rem 0.5rem;
+  border-radius: 20px;
+  font-weight: 600;
+}
+.pill-income { background: var(--good-soft); color: var(--good); }
+.pill-expense { background: var(--critical-soft); color: var(--critical); }
+.pill-active { background: var(--good-soft); color: var(--good); }
+.pill-paused { background: var(--track); color: var(--text-faint); }
+
+.bar {
+  height: 8px;
+  background: var(--track);
+  border-radius: 5px;
+  overflow: hidden;
+  margin: 0.4rem 0 0.35rem;
+}
+.bar > span { display: block; height: 100%; border-radius: 5px; }
+.bar .good { background: var(--good); }
+.bar .warn { background: var(--warn); }
+.bar .critical { background: var(--critical); }
+
+.budget-row { padding: 0.8rem 0; border-bottom: 1px dashed var(--border); }
+.budget-row:last-child { border-bottom: none; }
+.budget-head { display: flex; justify-content: space-between; font-size: 0.9rem; }
+.budget-sub { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-faint); margin-top: 0.2rem; }
+
+.empty { color: var(--text-faint); font-size: 0.88rem; padding: 0.4rem 0; }
+
+form.stack { display: flex; flex-direction: column; gap: 0.85rem; }
+form .row { display: flex; gap: 0.85rem; flex-wrap: wrap; }
+form .field { display: flex; flex-direction: column; gap: 0.3rem; flex: 1; min-width: 9rem; }
+label { font-size: 0.76rem; color: var(--text-soft); letter-spacing: 0.02em; }
+input, select, textarea {
+  font: inherit;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+
+button, .btn {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 0.55rem 1rem;
+  font-size: 0.86rem;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--panel);
+  font-weight: 600;
+  align-self: flex-start;
+}
+button:hover { opacity: 0.92; }
+button.ghost {
+  background: none; color: var(--text-soft); border: 1px solid var(--border); font-weight: 500;
+  padding: 0.3rem 0.6rem; font-size: 0.78rem;
+}
+button.ghost:hover { border-color: var(--critical); color: var(--critical); }
+button.small { padding: 0.3rem 0.6rem; font-size: 0.78rem; }
+
+.error {
+  background: var(--critical-soft);
+  color: var(--critical);
+  border-left: 2px solid var(--critical);
+  padding: 0.6rem 0.8rem;
+  border-radius: 3px;
+  font-size: 0.86rem;
+  margin-bottom: 1rem;
+}
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+.auth-card {
+  width: 100%;
+  max-width: 22rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2rem 1.8rem;
+}
+.auth-card h1 { text-align: center; }
+.auth-card p.hint { color: var(--text-faint); font-size: 0.82rem; text-align: center; margin-top: -0.6rem; margin-bottom: 1.1rem; }
+.auth-card button { align-self: stretch; text-align: center; }
+
+.stat-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.9rem; margin-bottom: 1.2rem; }
+.stat { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 0.9rem 1rem; }
+.stat .label { font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 0.3rem; }
+.stat .value { font-size: 1.3rem; font-weight: 600; }

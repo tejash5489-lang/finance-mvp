@@ -1,0 +1,37 @@
+<%- include('partials/top', { title: 'Accounts', active: 'accounts' }) %>
+<h1>Accounts</h1>
+<% if (error) { %><div class="error"><%= error %></div><% } %>
+
+<div class="card">
+  <h2>Add account</h2>
+  <form class="stack" method="post" action="/accounts">
+    <div class="row">
+      <div class="field"><label>Name</label><input type="text" name="name" placeholder="e.g. HDFC Bank" required></div>
+      <div class="field"><label>Type</label>
+        <select name="type" required>
+          <option value="cash">Cash</option>
+          <option value="bank">Bank</option>
+          <option value="credit">Credit card</option>
+        </select>
+      </div>
+    </div>
+    <button type="submit">Add</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>All accounts</h2>
+  <% if (accounts.length === 0) { %>
+    <div class="empty">No accounts yet.</div>
+  <% } else { %>
+  <table>
+    <thead><tr><th>Name</th><th>Type</th></tr></thead>
+    <tbody>
+    <% accounts.forEach(function(a) { %>
+      <tr><td><%= a.name %></td><td><%= a.type %></td></tr>
+    <% }) %>
+    </tbody>
+  </table>
+  <% } %>
+</div>
+<%- include('partials/bottom') %>

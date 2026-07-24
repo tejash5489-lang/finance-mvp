@@ -1,0 +1,61 @@
+<%- include('partials/top', { title: 'Dashboard', active: 'dashboard' }) %>
+<h1>Dashboard</h1>
+
+<% if (!hasAccounts) { %>
+  <div class="card empty">No accounts yet — <a href="/accounts">add one</a> to get started.</div>
+<% } else if (!hasBudgets) { %>
+  <div class="card empty">No budgets set — <a href="/budgets">add a budget</a> to see spend-vs-budget here.</div>
+<% } %>
+
+<% byAccount.forEach(function(entry) { %>
+  <div class="card">
+    <h2><%= entry.account.name %> <span style="color:var(--text-faint); font-weight:400; font-size:0.8rem;">(<%= entry.account.type %>)</span></h2>
+    <% if (entry.budgets.length === 0) { %>
+      <div class="empty">No budgets on this account yet.</div>
+    <% } else { %>
+      <% entry.budgets.forEach(function(b) {
+           var barClass = b.percent >= 100 ? 'critical' : (b.percent >= 80 ? 'warn' : 'good');
+           var widthPct = Math.min(b.percent, 100);
+      %>
+        <div class="budget-row">
+          <div class="budget-head">
+            <span><%= b.category ? b.category.name : '—' %></span>
+            <span class="mono">₹<%= b.spent.toLocaleString('en-IN') %> / ₹<%= b.amount.toLocaleString('en-IN') %></span>
+          </div>
+          <div class="bar"><span class="<%= barClass %>" style="width: <%= widthPct %>%"></span></div>
+          <div class="budget-sub">
+            <span><%= b.periodType %></span>
+            <span><%= b.percent %>% used · <%= b.remaining >= 0 ? '₹' + b.remaining.toLocaleString('en-IN') + ' left' : '₹' + Math.abs(b.remaining).toLocaleString('en-IN') + ' over' %></span>
+          </div>
+        </div>
+      <% }) %>
+    <% } %>
+  </div>
+<% }) %>
+
+<div class="card">
+  <h2>Recent transactions</h2>
+  <% if (recentTransactions.length === 0) { %>
+    <div class="empty">No transactions yet — <a href="/transactions">add one</a>.</div>
+  <% } else { %>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Date</th><th>Account</th><th>Category</th><th>Type</th><th class="amount">Amount</th><th>Note</th></tr></thead>
+    <tbody>
+    <% recentTransactions.forEach(function(t) { %>
+      <tr>
+        <td class="mono"><%= t.date %></td>
+        <td><%= t.accountName %></td>
+        <td><%= t.categoryName %></td>
+        <td><span class="pill pill-<%= t.type %>"><%= t.type %></span></td>
+        <td class="amount mono">₹<%= t.amount.toLocaleString('en-IN') %></td>
+        <td><%= t.note %></td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+  </div>
+  <p><a href="/transactions">View all →</a></p>
+  <% } %>
+</div>
+<%- include('partials/bottom') %>
